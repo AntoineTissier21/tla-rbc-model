@@ -1,4 +1,4 @@
------------------------------ MODULE RBC_SoM -----------------------------
+----------------------------- MODULE RBC_Model_SoM -----------------------------
 EXTENDS Naturals, TLC
 
 (*
@@ -87,7 +87,7 @@ MARequestToOS ==
     /\ IsConnected
     /\ MA_request = TRUE
     /\ train_accepted = TRUE
-    /\ position_confirmed = TRUE
+    /\ position_confirmed = FALSE
     /\ inWakeupZone = TRUE
     /\ orientationOK = TRUE
     /\ state' = "OS"
@@ -159,3 +159,4 @@ Spec ==
                       train_accepted, position_confirmed,
                       Q_STATUS, inWakeupZone, orientationOK, MA_request>>
 
+=============================================================================
